@@ -19,7 +19,7 @@
     <p><a href="lifetracker-privacy_policy-pl.html">Polska wersja</a></p>
 
     <h1>Privacy Policy</h1>
-    <p>Effective date: 2026-09-26</p>
+    <p>Effective date: 2026-12-03</p>
 
     <p>This privacy policy explains how the Life Tracker mobile app for Android and iOS (called "Życiomierz" in Polish,
         hereafter the "App") handles your data. The App is developed and provided free of charge by Michał Karpiuk,
@@ -29,8 +29,10 @@
     <h2>1. The short version</h2>
     <ul>
         <li>You can use the App without an account. Everything you record then stays on your device.</li>
-        <li>If you sign in, your actions and events are synchronised to Google Firebase so you can use them on
-            other devices.</li>
+        <li>If you sign in, your actions and events, and your places and visits, are synchronised to Google
+            Firebase so you can use them on other devices. You can pause each of the two separately.</li>
+        <li>The optional Places feature uses your location, also in the background, only to count the time you
+            spend in places you define. Location data is never used for ads and never sold.</li>
         <li>The App reads photos from your gallery only to show you the ones taken during an event. Photos are never
             uploaded, copied or changed.</li>
         <li>The App sends crash reports and basic usage statistics to Google Firebase. You can turn crash reports off
@@ -46,6 +48,8 @@
         you record (their type, start and end time, and any notes you write). Without an account this data is stored
         only in a database on your device. When you are signed in, it is also stored in Google Cloud Firestore and
         synchronised between your devices.</p>
+    <p>If you used the App without an account and then sign in, the data recorded before signing in is added to
+        your account only if you agree.</p>
     <p>Notes are free text. Please do not put information in them that you do not want stored with the service
         providers listed below, such as health details you would rather keep only on your device.</p>
 
@@ -75,23 +79,49 @@
         device and operating system type, approximate country derived from the IP address, and an app instance
         identifier. This data is used only to understand how the App is used and to improve it. It is not used for
         advertising.</p>
-    <p>The App uses Firebase Remote Config to download its settings and feature flags from Firebase, so that a
-        feature can be switched on or off without a new release. To fetch them, the App sends a Firebase installation
-        identifier together with basic technical data (App version, operating system version, device language).
-        Remote Config sends nothing about your records or your account.</p>
 
     <h3>2.5 Data export</h3>
     <p>"Export data" creates a file with your data on your device. The App does not send that file anywhere; where
         it goes is up to you.</p>
 
+    <h3>2.6 Places and location data</h3>
+    <p>The App can measure how much time you spend in places you define, such as Home or Work. This feature is
+        optional and does nothing until you add a place and grant the location permission.</p>
+    <ul>
+        <li><strong>What is collected.</strong> For each place: the location point, radius and address you save,
+            and the names and identifiers (SSID and BSSID) of Wi-Fi networks seen at that spot (on iPhone, only the
+            network you are connected to). For each visit: the start and end time, the place, how the visit was
+            detected and an identifier of the device that recorded it.</li>
+        <li><strong>How.</strong> To detect visits while the App is closed, it uses background location ("Allow all
+            the time" on Android, "Always" on iPhone) through system geofences and Wi-Fi network changes. The App does
+            not record your route and does not run a continuous location service.</li>
+        <li><strong>Why.</strong> Only to count and show the time spent in your places. Location data is not used
+            for advertising or analytics and is not sold.</li>
+        <li><strong>Where it is stored.</strong> On your device. If you sign in, places and visits are also stored in
+            your account in Cloud Firestore so they sync between your devices.</li>
+        <li><strong>Maps and address search.</strong> When you add or edit a place, the map provider receives
+            requests for the area shown: Google Maps on Android, Apple MapKit on iOS. On Android, address search uses
+            Google Places, which receives the text you type and, when available, your location to suggest nearby
+            results; on iOS, Apple MapKit handles the search. The system geocoder may receive the address or
+            coordinates being looked up. To draw a preview of a saved place, the App downloads map tiles from
+            OpenTopoMap, which receives the tile coordinates and your IP address. Google Maps SDK may collect
+            device and SDK details, a pseudonymous SDK identifier, your IP address, crash data and map interactions
+            to run and improve Google's services.</li>
+        <li><strong>Your control.</strong> You can decline the permission (the rest of the App works and the time
+            without data is shown as "No data"), pause tracking, correct or delete visits, delete places, choose
+            "Delete all place data", or delete your account.</li>
+    </ul>
+
     <h2>3. Why the data is processed (legal bases)</h2>
     <ul>
         <li>Storing and synchronising your records and running your account: to provide the service you asked for
             (Art. 6(1)(b) GDPR).</li>
-        <li>Crash reports, usage statistics, performance data and Remote Config: the Developer's legitimate interest in keeping the
+        <li>Crash reports, usage statistics and performance data: the Developer's legitimate interest in keeping the
             App reliable and improving it (Art. 6(1)(f) GDPR). You can object at any time, for crash reports by
             switching them off in Settings.</li>
         <li>Reading your photos: only after you grant the system permission.</li>
+        <li>Location for Places: only after you grant the system permission, to provide the feature you turned on
+            (Art. 6(1)(b) GDPR). You can withdraw the permission in system settings at any time.</li>
     </ul>
 
     <h2>4. Who else processes the data</h2>
@@ -99,12 +129,14 @@
         App relies on these service providers, which process data on the Developer's behalf:</p>
     <ul>
         <li>Google LLC / Google Ireland Ltd - Firebase Authentication, Cloud Firestore, Crashlytics, Google Analytics
-            for Firebase, Performance Monitoring, Remote Config (<a href="https://firebase.google.com/support/privacy"
+            for Firebase, Performance Monitoring, and on Android Google Maps SDK and Google Places (<a href="https://firebase.google.com/support/privacy"
                 target="_blank" rel="noopener noreferrer">Firebase privacy information</a>,
             <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy
                 Policy</a>);</li>
-        <li>Apple Inc. - Sign in with Apple, if you use it (<a href="https://www.apple.com/legal/privacy/"
-                target="_blank" rel="noopener noreferrer">Apple Privacy Policy</a>).</li>
+        <li>Apple Inc. - Sign in with Apple, if you use it, and Apple MapKit on iOS (<a href="https://www.apple.com/legal/privacy/"
+                target="_blank" rel="noopener noreferrer">Apple Privacy Policy</a>);</li>
+        <li>OpenTopoMap - map tiles for place previews (<a href="https://opentopomap.org/about"
+                target="_blank" rel="noopener noreferrer">about OpenTopoMap</a>).</li>
     </ul>
     <p>Google may process data outside the European Economic Area, including in the United States. Such transfers
         are covered by the EU-U.S. Data Privacy Framework and the European Commission's Standard Contractual
@@ -117,7 +149,7 @@
         <li>Data on your device: until you delete it in the App, delete your account or uninstall the App.</li>
         <li>Your account and synchronised data: until you delete your account. Deleting an action or an event in the
             App marks it as deleted so that the deletion reaches your other devices; it is removed for good together
-            with your account.</li>
+            with your account. The same applies to places and visits.</li>
         <li>Crash reports: up to 90 days. Usage statistics: up to 14 months (Google's retention settings).</li>
     </ul>
 

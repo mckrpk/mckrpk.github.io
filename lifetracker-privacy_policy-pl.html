@@ -19,7 +19,7 @@
     <p><a href="lifetracker-privacy_policy.html">English version</a></p>
 
     <h1>Polityka prywatności</h1>
-    <p>Obowiązuje od: 2026-09-26</p>
+    <p>Obowiązuje od: 2026-12-03</p>
 
     <p>Ta polityka opisuje, co z Twoimi danymi robi aplikacja mobilna Życiomierz na Androida i iOS (po angielsku
         „Life Tracker”, dalej „Aplikacja”). Aplikację tworzy i udostępnia bezpłatnie Michał Karpiuk, niezależny
@@ -29,8 +29,12 @@
     <h2>1. W skrócie</h2>
     <ul>
         <li>Z Aplikacji możesz korzystać bez konta. Wtedy wszystko, co zapisujesz, zostaje na Twoim urządzeniu.</li>
-        <li>Jeśli się zalogujesz, Twoje akcje i zdarzenia są synchronizowane przez Google Firebase, żebyś miał je
-            na innych urządzeniach.</li>
+        <li>Jeśli się zalogujesz, Twoje akcje i zdarzenia oraz miejsca i wizyty są synchronizowane przez Google
+            Firebase, żebyś miał je na innych urządzeniach. Każdą z tych dwóch synchronizacji możesz wstrzymać
+            osobno.</li>
+        <li>Opcjonalna funkcja Miejsca korzysta z lokalizacji, także w tle, wyłącznie do liczenia czasu spędzonego
+            w zdefiniowanych przez Ciebie miejscach. Dane o lokalizacji nigdy nie służą do reklam i nie są
+            sprzedawane.</li>
         <li>Aplikacja czyta zdjęcia z galerii tylko po to, żeby pokazać te zrobione w czasie zdarzenia. Zdjęcia nigdy
             nie są wysyłane, kopiowane ani zmieniane.</li>
         <li>Aplikacja wysyła do Google Firebase raporty awarii i podstawowe statystyki użycia. Raporty awarii możesz
@@ -46,6 +50,8 @@
         zapisujesz (typ, czas rozpoczęcia i zakończenia, notatki). Bez konta te dane są przechowywane wyłącznie
         w bazie danych na Twoim urządzeniu. Po zalogowaniu są też przechowywane w Google Cloud Firestore
         i synchronizowane między Twoimi urządzeniami.</p>
+    <p>Jeśli korzystałeś z Aplikacji bez konta i potem się zalogujesz, dane zapisane przed zalogowaniem trafiają
+        na konto tylko za Twoją zgodą.</p>
     <p>Notatki to dowolny tekst. Nie wpisuj do nich informacji, których nie chcesz przechowywać u dostawców
         wymienionych niżej, np. danych o zdrowiu, które wolisz trzymać tylko na urządzeniu.</p>
 
@@ -75,23 +81,50 @@
         wydajność, typ urządzenia i systemu, przybliżony kraj ustalony na podstawie adresu IP oraz identyfikator
         instancji Aplikacji. Służą wyłącznie do zrozumienia, jak Aplikacja jest używana, i do jej ulepszania. Nie są
         używane do reklam.</p>
-    <p>Aplikacja korzysta z Firebase Remote Config, który pobiera z Firebase jej ustawienia i przełączniki funkcji,
-        żeby daną funkcję można było włączyć albo wyłączyć bez wydawania nowej wersji. Przy pobieraniu Aplikacja
-        wysyła identyfikator instalacji Firebase i podstawowe dane techniczne (wersję Aplikacji, wersję systemu,
-        język urządzenia). Remote Config nie wysyła nic o Twoich zapisach ani o koncie.</p>
 
     <h3>2.5 Eksport danych</h3>
     <p>„Eksportuj dane” tworzy plik z Twoimi danymi na urządzeniu. Aplikacja nigdzie go nie wysyła; co z nim
         zrobisz, zależy od Ciebie.</p>
 
+    <h3>2.6 Miejsca i dane o lokalizacji</h3>
+    <p>Aplikacja może mierzyć, ile czasu spędzasz w zdefiniowanych przez Ciebie miejscach, takich jak Dom czy Praca.
+        Funkcja jest opcjonalna i nic nie robi, dopóki nie dodasz miejsca i nie udzielisz zgody na lokalizację.</p>
+    <ul>
+        <li><strong>Co jest zbierane.</strong> Dla każdego miejsca: zapisany przez Ciebie punkt lokalizacji, promień
+            i adres oraz nazwy i identyfikatory (SSID i BSSID) sieci Wi-Fi widocznych w tym miejscu (na iPhonie tylko
+            sieć, z którą jesteś połączony). Dla każdej wizyty: czas początku i końca, miejsce, sposób wykrycia
+            i identyfikator urządzenia, które ją zapisało.</li>
+        <li><strong>Jak.</strong> Żeby wykrywać wizyty przy zamkniętej Aplikacji, korzysta ona z lokalizacji w tle
+            („Zezwalaj zawsze” na Androidzie, „Zawsze” na iPhonie) przez systemowe geofence i zmiany sieci Wi-Fi.
+            Aplikacja nie zapisuje Twojej trasy i nie uruchamia stałej usługi lokalizacji.</li>
+        <li><strong>Po co.</strong> Wyłącznie do liczenia i pokazywania czasu spędzonego w Twoich miejscach. Dane
+            o lokalizacji nie są używane do reklam ani analityki i nie są sprzedawane.</li>
+        <li><strong>Gdzie są przechowywane.</strong> Na urządzeniu. Po zalogowaniu miejsca i wizyty są też
+            przechowywane na Twoim koncie w Cloud Firestore, żeby synchronizować je między urządzeniami.</li>
+        <li><strong>Mapy i wyszukiwanie adresów.</strong> Przy dodawaniu lub edycji miejsca dostawca mapy otrzymuje
+            zapytania o wyświetlany obszar: Google Maps na Androidzie, Apple MapKit na iOS. Na Androidzie adresy
+            wyszukuje Google Places, który otrzymuje wpisany tekst i, jeśli jest dostępna, Twoją lokalizację, żeby
+            podpowiedzieć bliższe wyniki; na iOS wyszukuje Apple MapKit. Systemowy geokoder może otrzymać szukany
+            adres lub współrzędne. Żeby narysować podgląd zapisanego miejsca, Aplikacja pobiera kafelki mapy
+            z OpenTopoMap, który otrzymuje współrzędne kafelków i Twój adres IP. Google Maps SDK może zbierać dane
+            techniczne urządzenia i SDK, pseudonimowy identyfikator SDK, adres IP, dane o awariach i interakcjach
+            z mapą na potrzeby działania i ulepszania usług Google.</li>
+        <li><strong>Twoja kontrola.</strong> Możesz odmówić zgody (reszta Aplikacji działa, a czas bez danych jest
+            pokazywany jako „Brak danych”), wstrzymać śledzenie, poprawiać i usuwać wizyty, usuwać miejsca, wybrać
+            „Usuń wszystkie dane miejsc” albo usunąć konto.</li>
+    </ul>
+
     <h2>3. Po co dane są przetwarzane (podstawy prawne)</h2>
     <ul>
         <li>Przechowywanie i synchronizacja zapisów oraz obsługa konta: wykonanie usługi, o którą prosisz
             (art. 6 ust. 1 lit. b RODO).</li>
-        <li>Raporty awarii, statystyki użycia, dane o wydajności i Remote Config: prawnie uzasadniony interes Twórcy, czyli
+        <li>Raporty awarii, statystyki użycia i dane o wydajności: prawnie uzasadniony interes Twórcy, czyli
             niezawodność i rozwój Aplikacji (art. 6 ust. 1 lit. f RODO). Możesz w każdej chwili wnieść sprzeciw,
             a raporty awarii wyłączyć w Ustawieniach.</li>
         <li>Odczyt zdjęć: wyłącznie po udzieleniu uprawnienia systemowego.</li>
+        <li>Lokalizacja dla Miejsc: wyłącznie po udzieleniu uprawnienia systemowego, w celu wykonania funkcji,
+            którą włączasz (art. 6 ust. 1 lit. b RODO). Uprawnienie możesz w każdej chwili cofnąć w ustawieniach
+            systemu.</li>
     </ul>
 
     <h2>4. Kto jeszcze przetwarza dane</h2>
@@ -99,13 +132,15 @@
         Aplikacja korzysta z tych dostawców, którzy przetwarzają dane w imieniu Twórcy:</p>
     <ul>
         <li>Google LLC / Google Ireland Ltd - Firebase Authentication, Cloud Firestore, Crashlytics, Google Analytics
-            dla Firebase, Performance Monitoring, Remote Config (<a href="https://firebase.google.com/support/privacy"
+            dla Firebase, Performance Monitoring, a na Androidzie Google Maps SDK i Google Places (<a href="https://firebase.google.com/support/privacy"
                 target="_blank" rel="noopener noreferrer">informacje o prywatności w Firebase</a>,
             <a href="https://policies.google.com/privacy?hl=pl" target="_blank" rel="noopener noreferrer">Polityka
                 prywatności Google</a>);</li>
-        <li>Apple Inc. - Zaloguj się przez Apple, jeśli z tego korzystasz (<a
+        <li>Apple Inc. - Zaloguj się przez Apple, jeśli z tego korzystasz, oraz Apple MapKit na iOS (<a
                 href="https://www.apple.com/pl/legal/privacy/" target="_blank" rel="noopener noreferrer">Polityka
-                prywatności Apple</a>).</li>
+                prywatności Apple</a>);</li>
+        <li>OpenTopoMap - kafelki mapy do podglądu miejsc (<a href="https://opentopomap.org/about"
+                target="_blank" rel="noopener noreferrer">o OpenTopoMap</a>).</li>
     </ul>
     <p>Google może przetwarzać dane poza Europejskim Obszarem Gospodarczym, w tym w Stanach Zjednoczonych. Takie
         przekazanie odbywa się na podstawie EU-U.S. Data Privacy Framework oraz standardowych klauzul umownych
@@ -118,7 +153,8 @@
         <li>Dane na urządzeniu: dopóki nie usuniesz ich w Aplikacji, nie usuniesz konta albo nie odinstalujesz
             Aplikacji.</li>
         <li>Konto i zsynchronizowane dane: do usunięcia konta. Usunięcie akcji albo zdarzenia oznacza je jako
-            usunięte, żeby usunięcie dotarło na Twoje pozostałe urządzenia; ostatecznie znikają razem z kontem.</li>
+            usunięte, żeby usunięcie dotarło na Twoje pozostałe urządzenia; ostatecznie znikają razem z kontem. Tak samo
+            jest z miejscami i wizytami.</li>
         <li>Raporty awarii: do 90 dni. Statystyki użycia: do 14 miesięcy (ustawienia przechowywania Google).</li>
     </ul>
 
