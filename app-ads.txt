@@ -1,0 +1,2 @@
+# Publisher ID placeholder: replace pub-XXXXXXXXXXXXXXXX with the AdMob publisher ID (AdMob > Account > Settings) BEFORE MERGING.
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
