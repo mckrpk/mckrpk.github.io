@@ -19,7 +19,7 @@
     <p><a href="lifetracker-privacy_policy.html">English version</a></p>
 
     <h1>Polityka prywatności</h1>
-    <p>Obowiązuje od: 2026-12-03</p>
+    <p>Obowiązuje od: 2026-12-24</p>
 
     <p>Ta polityka opisuje, co z Twoimi danymi robi aplikacja mobilna Życiomierz na Androida i iOS (po angielsku
         „Life Tracker”, dalej „Aplikacja”). Aplikację tworzy i udostępnia bezpłatnie Michał Karpiuk, niezależny
@@ -29,9 +29,11 @@
     <h2>1. W skrócie</h2>
     <ul>
         <li>Z Aplikacji możesz korzystać bez konta. Wtedy wszystko, co zapisujesz, zostaje na Twoim urządzeniu.</li>
-        <li>Jeśli się zalogujesz, Twoje akcje i zdarzenia oraz miejsca i wizyty są synchronizowane przez Google
-            Firebase, żebyś miał je na innych urządzeniach. Każdą z tych dwóch synchronizacji możesz wstrzymać
-            osobno.</li>
+        <li>Jeśli się zalogujesz, Aplikacja zapyta, gdzie trzymać dane: tylko na tym urządzeniu czy także w Google
+            Firebase, żebyś miał je na innych urządzeniach. Dopóki nie odpowiesz, Twoje zapisy zostają na urządzeniu.
+            Później możesz to zmienić, osobno dla akcji i dla miejsc.</li>
+        <li>Możesz usunąć z chmury kopię wszystkiego, jednej kategorii albo pojedynczej akcji lub miejsca i zachować
+            dane na urządzeniu.</li>
         <li>Opcjonalna funkcja Miejsca korzysta z lokalizacji, także w tle, wyłącznie do liczenia czasu spędzonego
             w zdefiniowanych przez Ciebie miejscach. Dane o lokalizacji nigdy nie służą do reklam i nie są
             sprzedawane.</li>
@@ -48,8 +50,12 @@
     <h3>2.1 Dane, które zapisujesz</h3>
     <p>Akcje, które definiujesz (nazwy, kolejność, archiwizacja, czas utworzenia i zmiany), oraz zdarzenia, które
         zapisujesz (typ, czas rozpoczęcia i zakończenia, notatki). Bez konta te dane są przechowywane wyłącznie
-        w bazie danych na Twoim urządzeniu. Po zalogowaniu są też przechowywane w Google Cloud Firestore
-        i synchronizowane między Twoimi urządzeniami.</p>
+        w bazie danych na Twoim urządzeniu. Jeśli się zalogujesz i wybierzesz chmurę, są też
+        przechowywane w Google Cloud Firestore i synchronizowane między Twoimi urządzeniami. Jeśli wybierzesz „Tylko na tym
+        telefonie” albo jeszcze nie odpowiesz, zalogowanie wysyła tylko dane konta opisane w punkcie 2.2.</p>
+    <p>Możesz wyłączyć synchronizację wszystkich akcji albo wyłączyć „Kopię w chmurze” dla jednej akcji. Ta akcja i jej
+        zdarzenia są wtedy usuwane z chmury, a nowe nie są wysyłane. Samo wyłączenie synchronizacji nie usuwa kopii, która
+        już jest w chmurze; możesz ją usunąć na ekranie „Synchronizacja”.</p>
     <p>Jeśli korzystałeś z Aplikacji bez konta i potem się zalogujesz, dane zapisane przed zalogowaniem trafiają
         na konto tylko za Twoją zgodą.</p>
     <p>Notatki to dowolny tekst. Nie wpisuj do nich informacji, których nie chcesz przechowywać u dostawców
@@ -99,8 +105,10 @@
             Aplikacja nie zapisuje Twojej trasy i nie uruchamia stałej usługi lokalizacji.</li>
         <li><strong>Po co.</strong> Wyłącznie do liczenia i pokazywania czasu spędzonego w Twoich miejscach. Dane
             o lokalizacji nie są używane do reklam ani analityki i nie są sprzedawane.</li>
-        <li><strong>Gdzie są przechowywane.</strong> Na urządzeniu. Po zalogowaniu miejsca i wizyty są też
-            przechowywane na Twoim koncie w Cloud Firestore, żeby synchronizować je między urządzeniami.</li>
+        <li><strong>Gdzie są przechowywane.</strong> Na urządzeniu. Jeśli się zalogujesz
+            i wybierzesz chmurę, miejsca i wizyty są też przechowywane na Twoim koncie w Cloud Firestore, żeby
+            synchronizować je między urządzeniami. Wszystkie miejsca albo jedno miejsce z jego wizytami możesz trzymać
+            tylko na urządzeniu.</li>
         <li><strong>Mapy i wyszukiwanie adresów.</strong> Przy dodawaniu lub edycji miejsca dostawca mapy otrzymuje
             zapytania o wyświetlany obszar: Google Maps na Androidzie, Apple MapKit na iOS. Na Androidzie adresy
             wyszukuje Google Places, który otrzymuje wpisany tekst i, jeśli jest dostępna, Twoją lokalizację, żeby
@@ -110,8 +118,8 @@
             techniczne urządzenia i SDK, pseudonimowy identyfikator SDK, adres IP, dane o awariach i interakcjach
             z mapą na potrzeby działania i ulepszania usług Google.</li>
         <li><strong>Twoja kontrola.</strong> Możesz odmówić zgody (reszta Aplikacji działa, a czas bez danych jest
-            pokazywany jako „Brak danych”), wstrzymać śledzenie, poprawiać i usuwać wizyty, usuwać miejsca, wybrać
-            „Usuń wszystkie dane miejsc” albo usunąć konto.</li>
+            pokazywany jako „Brak danych”), wstrzymać śledzenie, poprawiać i usuwać wizyty, usuwać miejsca,
+            usunąć tylko ich kopię w chmurze, wybrać „Usuń wszystkie dane miejsc” albo usunąć konto.</li>
     </ul>
 
     <h2>3. Po co dane są przetwarzane (podstawy prawne)</h2>
@@ -152,13 +160,22 @@
     <ul>
         <li>Dane na urządzeniu: dopóki nie usuniesz ich w Aplikacji, nie usuniesz konta albo nie odinstalujesz
             Aplikacji.</li>
-        <li>Konto i zsynchronizowane dane: do usunięcia konta. Usunięcie akcji albo zdarzenia oznacza je jako
-            usunięte, żeby usunięcie dotarło na Twoje pozostałe urządzenia; ostatecznie znikają razem z kontem. Tak samo
-            jest z miejscami i wizytami.</li>
+        <li>Konto: dopóki go nie usuniesz.</li>
+        <li>Zsynchronizowane dane: dopóki nie usuniesz ich albo konta. Gdy usuwasz wszędzie akcję, zdarzenie, miejsce lub
+            wizytę, ich treść znika z chmury. Do usunięcia kopii w chmurze albo konta zostaje pusty znacznik, żeby usunięcie
+            dotarło na Twoje pozostałe urządzenia: losowy identyfikator, czas usunięcia, przy zdarzeniu identyfikator jego
+            akcji, a przy wizycie informacja, czy była poprawiana. Starsze wersje Aplikacji zostawiały treść w znaczniku;
+            obecna wersja czyści ją przy najbliższej synchronizacji na urządzeniu, na którym też jest to usunięcie.</li>
+        <li>Dane usunięte tylko z chmury: ich dokumenty są usuwane bez znacznika. Kopie na Twoich urządzeniach zostają,
+            dopóki ich tam nie usuniesz.</li>
         <li>Raporty awarii: do 90 dni. Statystyki użycia: do 14 miesięcy (ustawienia przechowywania Google).</li>
     </ul>
 
     <h2 id="usuniecie-konta">6. Usunięcie konta i danych</h2>
+    <p>Dane możesz usuwać bez usuwania konta. Na ekranie „Synchronizacja” w Ustawieniach usuwasz tylko kopię w chmurze:
+        wszystko albo jedną kategorię. Usunięcie akcji, zdarzenia, miejsca lub wizyty, „Usuń wszystkie akcje” i „Usuń
+        wszystkie dane miejsc” usuwają dane z urządzenia, a jeśli są synchronizowane, także z chmury i z pozostałych
+        synchronizowanych urządzeń. Bez internetu kopia w chmurze zniknie, gdy urządzenie znów się połączy.</p>
     <p>W Aplikacji otwórz Ustawienia i wybierz „Usuń konto”. To usuwa konto w Firebase, wszystkie dane
         zsynchronizowane w chmurze i dane zapisane na urządzeniu.</p>
     <p>Jeśli nie masz już zainstalowanej Aplikacji, możesz poprosić o usunięcie e-mailem na adres
