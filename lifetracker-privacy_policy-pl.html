@@ -39,7 +39,8 @@
             sprzedawane.</li>
         <li>Aplikacja czyta zdjęcia z galerii tylko po to, żeby pokazać te zrobione w czasie zdarzenia. Zdjęcia nigdy
             nie są wysyłane, kopiowane ani zmieniane.</li>
-        <li>Aplikacja wysyła do Google Firebase raporty awarii i podstawowe statystyki użycia. Jedne i drugie możesz
+        <li>Aplikacja wysyła raporty awarii do Google Firebase i Sentry, a podstawowe statystyki użycia do Google
+            Firebase. Jedne i drugie możesz
             wyłączyć w Ustawieniach.</li>
         <li>Nie ma reklam, sprzedaży danych ani śledzenia w aplikacjach i na stronach innych firm.</li>
         <li>Konto i wszystkie zsynchronizowane dane możesz w każdej chwili usunąć z poziomu Aplikacji.</li>
@@ -79,9 +80,10 @@
         w ustawieniach systemu.</p>
 
     <h3>2.4 Raporty awarii i statystyki użycia</h3>
-    <p>Aplikacja korzysta z Firebase Crashlytics, który zbiera raporty awarii (opis błędu, stan Aplikacji w chwili
-        awarii, model urządzenia, wersję systemu, wersję Aplikacji i identyfikator instalacji).</p>
-    <p>Aplikacja korzysta z Google Analytics dla Firebase oraz z Firebase Performance Monitoring.
+    <p>Aplikacja korzysta z Firebase Crashlytics i Sentry, które zbierają raporty o awariach i błędach (opis błędu, stan Aplikacji w chwili
+        awarii, model urządzenia, wersję systemu, wersję Aplikacji i identyfikator instalacji). Sentry
+        dostaje też techniczne komunikaty z dziennika Aplikacji.</p>
+    <p>Aplikacja korzysta z Google Analytics dla Firebase oraz, tylko na Androidzie, z Firebase Performance Monitoring.
         Zbierają one techniczne, pseudonimowe informacje: uruchomienia Aplikacji, oglądane ekrany, długość sesji,
         wydajność, typ urządzenia i systemu, przybliżony kraj ustalony na podstawie adresu IP oraz identyfikator
         instancji Aplikacji. Google Analytics dostaje też informację, z których funkcji korzystasz (na przykład że dodano
@@ -90,7 +92,8 @@
         współrzędnych ani adresu e-mail. Te dane służą wyłącznie do zrozumienia, jak Aplikacja jest używana, i do jej
         ulepszania. Nie są używane do reklam.</p>
     <p>Raporty awarii i statystyki użycia wyłączysz opcją „Wysyłaj raporty o awariach i statystyki” w Ustawieniach
-        Aplikacji.</p>
+        Aplikacji. Na Androidzie nie wyłącza to Firebase Performance Monitoring; sprzeciw możesz zgłosić pod adresem
+        z punktu 11.</p>
 
     <h3>2.5 Eksport danych</h3>
     <p>„Eksportuj dane” tworzy plik z Twoimi danymi na urządzeniu. Aplikacja nigdzie go nie wysyła; co z nim
@@ -152,9 +155,12 @@
                 href="https://www.apple.com/pl/legal/privacy/" target="_blank" rel="noopener noreferrer">Polityka
                 prywatności Apple</a>);</li>
         <li>OpenTopoMap - kafelki mapy do podglądu miejsc (<a href="https://opentopomap.org/about"
-                target="_blank" rel="noopener noreferrer">o OpenTopoMap</a>).</li>
+                target="_blank" rel="noopener noreferrer">o OpenTopoMap</a>);</li>
+        <li>Functional Software, Inc. (Sentry) - raporty o awariach i błędach, przechowywane w Stanach Zjednoczonych (<a
+                href="https://sentry.io/privacy/" target="_blank" rel="noopener noreferrer">polityka prywatności
+                Sentry</a>).</li>
     </ul>
-    <p>Google może przetwarzać dane poza Europejskim Obszarem Gospodarczym, w tym w Stanach Zjednoczonych. Takie
+    <p>Google i Sentry mogą przetwarzać dane poza Europejskim Obszarem Gospodarczym, w tym w Stanach Zjednoczonych. Takie
         przekazanie odbywa się na podstawie EU-U.S. Data Privacy Framework oraz standardowych klauzul umownych
         Komisji Europejskiej.</p>
     <p>Dane mogą też zostać ujawnione, gdy wymaga tego prawo, np. na podstawie zgodnego z prawem żądania organu

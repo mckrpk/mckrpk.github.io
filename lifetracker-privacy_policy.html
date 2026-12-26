@@ -38,8 +38,8 @@
             spend in places you define. Location data is never used for ads and never sold.</li>
         <li>The App reads photos from your gallery only to show you the ones taken during an event. Photos are never
             uploaded, copied or changed.</li>
-        <li>The App sends crash reports and basic usage statistics to Google Firebase. You can turn both off
-            in Settings.</li>
+        <li>The App sends crash reports to Google Firebase and Sentry, and basic usage statistics to Google Firebase.
+            You can turn both off in Settings.</li>
         <li>There are no ads, no data sales and no tracking across other companies' apps or websites.</li>
         <li>You can delete your account and all synchronised data from within the App at any time.</li>
     </ul>
@@ -78,9 +78,10 @@
         time.</p>
 
     <h3>2.4 Crash reports and usage statistics</h3>
-    <p>The App uses Firebase Crashlytics to collect crash reports (the error, the state of the App at the time,
-        device model, operating system version, App version and an installation identifier).</p>
-    <p>The App uses Google Analytics for Firebase and Firebase Performance Monitoring. They collect
+    <p>The App uses Firebase Crashlytics and Sentry to collect crash and error reports (the error, the state of the App at the time,
+        device model, operating system version, App version and an installation identifier). Sentry
+        also receives technical log messages from the App.</p>
+    <p>The App uses Google Analytics for Firebase and, on Android only, Firebase Performance Monitoring. They collect
         technical, pseudonymous information such as app opens, screens viewed, session length, app performance,
         device and operating system type, approximate country derived from the IP address, and an app instance
         identifier. Google Analytics also receives which features you use (for example that an event or a place
@@ -89,7 +90,8 @@
         or places, your notes, coordinates or e-mail address. This data is used only to understand how the App is
         used and to improve it. It is not used for advertising.</p>
     <p>You can switch crash reports and usage statistics off with "Send crash reports and statistics" in the App's
-        Settings.</p>
+        Settings. On Android this does not turn off Firebase Performance Monitoring; to object to it, write to the
+        address in section 11.</p>
 
     <h3>2.5 Data export</h3>
     <p>"Export data" creates a file with your data on your device. The App does not send that file anywhere; where
@@ -149,9 +151,11 @@
         <li>Apple Inc. - Sign in with Apple, if you use it, and Apple MapKit on iOS (<a href="https://www.apple.com/legal/privacy/"
                 target="_blank" rel="noopener noreferrer">Apple Privacy Policy</a>);</li>
         <li>OpenTopoMap - map tiles for place previews (<a href="https://opentopomap.org/about"
-                target="_blank" rel="noopener noreferrer">about OpenTopoMap</a>).</li>
+                target="_blank" rel="noopener noreferrer">about OpenTopoMap</a>);</li>
+        <li>Functional Software, Inc. (Sentry) - crash and error reports, stored in the United States (<a
+                href="https://sentry.io/privacy/" target="_blank" rel="noopener noreferrer">Sentry Privacy Policy</a>).</li>
     </ul>
-    <p>Google may process data outside the European Economic Area, including in the United States. Such transfers
+    <p>Google and Sentry may process data outside the European Economic Area, including in the United States. Such transfers
         are covered by the EU-U.S. Data Privacy Framework and the European Commission's Standard Contractual
         Clauses.</p>
     <p>Data may also be disclosed where the law requires it, for example in response to a lawful request from a
